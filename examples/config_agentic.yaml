@@ -1,0 +1,21 @@
+# Agentic Benchmark: Prefix Caching Measurement
+#
+# Usage: python src/benchmark.py --config examples/config_agentic.yaml
+
+engines:
+  - name: Friendli Engine
+    endpoint: https://api.friendli.ai/dedicated/v1/chat/completions
+    model: meta-llama/Llama-3.3-70B-Instruct
+    api_key: ${FRIENDLI_TOKEN}
+
+  - name: vLLM
+    endpoint: http://localhost:8000/v1/chat/completions
+    model: meta-llama/Llama-3.3-70B-Instruct
+
+# Agentic mode: sequential multi-turn for prefix caching measurement
+dataset: agentic
+num_prompts: 20
+
+output:
+  graph: result_agentic.png
+  csv: result_agentic.csv

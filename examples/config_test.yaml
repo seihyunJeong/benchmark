@@ -1,0 +1,21 @@
+# Test config for local mock servers
+engines:
+  - name: Friendli Engine
+    endpoint: http://localhost:18001/v1/chat/completions
+    model: mock-model
+
+  - name: vLLM
+    endpoint: http://localhost:18002/v1/chat/completions
+    model: mock-model
+
+dataset: synthetic
+num_prompts: 10
+
+load_test:
+  request_rates: [1, 2]
+  duration: 5
+  warmup: 1
+
+output:
+  graph: examples/test_result.png
+  csv: examples/test_result.csv

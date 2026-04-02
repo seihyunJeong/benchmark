@@ -1,0 +1,34 @@
+# LLM Inference Engine Benchmark Configuration
+#
+# Usage: python src/benchmark.py --config examples/config.yaml
+
+engines:
+  - name: Friendli Engine
+    endpoint: https://api.friendli.ai/dedicated/v1/chat/completions
+    model: meta-llama/Llama-3.3-70B-Instruct
+    api_key: ${FRIENDLI_TOKEN}
+
+  - name: vLLM
+    endpoint: http://localhost:8000/v1/chat/completions
+    model: meta-llama/Llama-3.3-70B-Instruct
+    # api_key: ${VLLM_API_KEY}  # uncomment if needed
+
+# Dataset: sharegpt, dolly, synthetic, agentic, or path to JSONL
+dataset: sharegpt
+num_prompts: 200
+
+# Load test parameters (ignored when dataset is "agentic")
+load_test:
+  request_rates: [1, 2, 5, 10, 20]
+  duration: 60
+  warmup: 5
+
+# Output
+output:
+  graph: result.png
+  csv: result.csv
+
+# Optional: Grafana dashboard
+# grafana:
+#   enabled: true
+#   pushgateway_url: http://localhost:9091

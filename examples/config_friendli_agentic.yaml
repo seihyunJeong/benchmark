@@ -1,0 +1,18 @@
+# Agentic test on real FriendliAI endpoint (Qwen3-8B from Q1)
+engines:
+  - name: Friendli Engine (Run 1)
+    endpoint: https://api.friendli.ai/dedicated/v1/chat/completions
+    model: depwazvh49mvo79
+    api_key: ${FRIENDLI_TOKEN}
+
+  - name: Friendli Engine (Run 2)
+    endpoint: https://api.friendli.ai/dedicated/v1/chat/completions
+    model: depwazvh49mvo79
+    api_key: ${FRIENDLI_TOKEN}
+
+dataset: agentic
+num_prompts: 10
+
+output:
+  graph: examples/result_friendli_agentic.png
+  csv: examples/result_friendli_agentic.csv

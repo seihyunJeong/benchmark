@@ -1,0 +1,16 @@
+# Test config for agentic mode with mock servers
+engines:
+  - name: Friendli Engine
+    endpoint: http://localhost:18001/v1/chat/completions
+    model: mock-model
+
+  - name: vLLM
+    endpoint: http://localhost:18002/v1/chat/completions
+    model: mock-model
+
+dataset: agentic
+num_prompts: 5
+
+output:
+  graph: examples/test_result_agentic.png
+  csv: examples/test_result_agentic.csv

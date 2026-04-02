@@ -1,0 +1,121 @@
+{
+  "title": "LLM Inference Benchmark",
+  "uid": "llm-benchmark",
+  "schemaVersion": 39,
+  "version": 2,
+  "time": {"from": "now-1h", "to": "now"},
+  "refresh": "5s",
+  "panels": [
+    {
+      "title": "P90 TPOT by Request Rate (ms)",
+      "description": "Primary metric: streaming speed. Lower is better. Flat = stable under load.",
+      "type": "barchart",
+      "gridPos": {"h": 9, "w": 8, "x": 0, "y": 0},
+      "fieldConfig": {"defaults": {"unit": "ms", "color": {"mode": "palette-classic"}}},
+      "options": {"orientation": "vertical", "groupWidth": 0.7, "barWidth": 0.8},
+      "targets": [
+        {"expr": "benchmark_tpot_p90_ms", "legendFormat": "{{engine}} @ {{request_rate}} r/s", "refId": "A"}
+      ]
+    },
+    {
+      "title": "P90 TTFT by Request Rate (ms)",
+      "description": "Time to First Token. Lower = faster response start. Prefix caching reduces this.",
+      "type": "barchart",
+      "gridPos": {"h": 9, "w": 8, "x": 8, "y": 0},
+      "fieldConfig": {"defaults": {"unit": "ms", "color": {"mode": "palette-classic"}}},
+      "options": {"orientation": "vertical", "groupWidth": 0.7, "barWidth": 0.8},
+      "targets": [
+        {"expr": "benchmark_ttft_p90_ms", "legendFormat": "{{engine}} @ {{request_rate}} r/s", "refId": "A"}
+      ]
+    },
+    {
+      "title": "Throughput by Request Rate (tokens/s)",
+      "description": "Higher is better. More tokens per second = lower cost per token.",
+      "type": "barchart",
+      "gridPos": {"h": 9, "w": 8, "x": 16, "y": 0},
+      "fieldConfig": {"defaults": {"unit": "short", "color": {"mode": "palette-classic"}}},
+      "options": {"orientation": "vertical", "groupWidth": 0.7, "barWidth": 0.8},
+      "targets": [
+        {"expr": "benchmark_output_throughput_tps", "legendFormat": "{{engine}} @ {{request_rate}} r/s", "refId": "A"}
+      ]
+    },
+    {
+      "title": "P90 Latency by Request Rate (ms)",
+      "description": "End-to-end request latency. Shows overall response time under load.",
+      "type": "barchart",
+      "gridPos": {"h": 9, "w": 8, "x": 0, "y": 9},
+      "fieldConfig": {"defaults": {"unit": "ms", "color": {"mode": "palette-classic"}}},
+      "options": {"orientation": "vertical", "groupWidth": 0.7, "barWidth": 0.8},
+      "targets": [
+        {"expr": "benchmark_latency_p90_ms", "legendFormat": "{{engine}} @ {{request_rate}} r/s", "refId": "A"}
+      ]
+    },
+    {
+      "title": "Consistency Ratio (P99/P50)",
+      "description": "Lower is better. 1.0 = all users same speed. >2.0 = some users much slower.",
+      "type": "barchart",
+      "gridPos": {"h": 9, "w": 8, "x": 8, "y": 9},
+      "fieldConfig": {"defaults": {"unit": "short", "color": {"mode": "palette-classic"}}},
+      "options": {"orientation": "vertical", "groupWidth": 0.7, "barWidth": 0.8},
+      "targets": [
+        {"expr": "benchmark_consistency_ratio", "legendFormat": "{{engine}} @ {{request_rate}} r/s", "refId": "A"}
+      ]
+    },
+    {
+      "title": "Success Rate",
+      "description": "Request success rate. Below 99% indicates engine overload.",
+      "type": "gauge",
+      "gridPos": {"h": 9, "w": 8, "x": 16, "y": 9},
+      "targets": [
+        {"expr": "benchmark_success_rate", "legendFormat": "{{engine}} @ {{request_rate}} r/s", "refId": "A"}
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "max": 1, "min": 0,
+          "thresholds": {
+            "steps": [
+              {"color": "red", "value": 0},
+              {"color": "yellow", "value": 0.9},
+              {"color": "green", "value": 0.99}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "title": "Input Throughput by Request Rate (tokens/s)",
+      "description": "Input (prefill) tokens processed per second. Higher = faster prompt processing.",
+      "type": "barchart",
+      "gridPos": {"h": 9, "w": 12, "x": 0, "y": 18},
+      "fieldConfig": {"defaults": {"unit": "short", "color": {"mode": "palette-classic"}}},
+      "options": {"orientation": "vertical", "groupWidth": 0.7, "barWidth": 0.8},
+      "targets": [
+        {"expr": "benchmark_input_throughput_tps", "legendFormat": "{{engine}} @ {{request_rate}} r/s", "refId": "A"}
+      ]
+    },
+    {
+      "title": "Request Throughput by Request Rate (req/s)",
+      "description": "Requests completed per second. Direct measure of serving capacity.",
+      "type": "barchart",
+      "gridPos": {"h": 9, "w": 12, "x": 12, "y": 18},
+      "fieldConfig": {"defaults": {"unit": "short", "color": {"mode": "palette-classic"}}},
+      "options": {"orientation": "vertical", "groupWidth": 0.7, "barWidth": 0.8},
+      "targets": [
+        {"expr": "benchmark_request_throughput_rps", "legendFormat": "{{engine}} @ {{request_rate}} r/s", "refId": "A"}
+      ]
+    },
+    {
+      "title": "Thinking TPOT vs Visible TPOT (ms)",
+      "description": "Reasoning model only. Separates thinking token speed from visible output speed.",
+      "type": "barchart",
+      "gridPos": {"h": 8, "w": 24, "x": 0, "y": 27},
+      "fieldConfig": {"defaults": {"unit": "ms", "color": {"mode": "palette-classic"}}},
+      "options": {"orientation": "vertical", "groupWidth": 0.7, "barWidth": 0.8},
+      "targets": [
+        {"expr": "benchmark_thinking_tpot_p90_ms", "legendFormat": "{{engine}} thinking @ {{request_rate}} r/s", "refId": "A"},
+        {"expr": "benchmark_visible_tpot_p90_ms", "legendFormat": "{{engine}} visible @ {{request_rate}} r/s", "refId": "B"}
+      ]
+    }
+  ]
+}
